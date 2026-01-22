@@ -350,36 +350,36 @@ def get_pm25_color(value):
     Unhealthy: 55.5-150.4, Very Unhealthy: 150.5-250.4, Hazardous: 250.5+
     """
     if pd.isna(value):
-        return "background-color: #F5F5F5; color: black; font-weight: 500"
+        return ""
 
     if value <= 12:
-        return "background-color: #2E7D32; color: white; font-weight: 500"  # Deeper green - Good
+        return "background-color: rgba(76, 175, 80, 0.2); font-weight: 500"  # Green tint - Good
     elif value <= 35.4:
-        return "background-color: #A5D6A7; color: black; font-weight: 500"  # Light green - Moderate
+        return "background-color: rgba(255, 235, 59, 0.2); font-weight: 500"  # Yellow tint - Moderate
     elif value <= 55.4:
-        return "background-color: #FBC02D; color: black; font-weight: 500"  # Darker yellow - Unhealthy for Sensitive Groups
+        return "background-color: rgba(255, 152, 0, 0.3); font-weight: 500"  # Orange tint - Unhealthy for SG
     elif value <= 150.4:
-        return "background-color: #FF9800; color: white; font-weight: 500"  # Darker orange - Unhealthy
+        return "background-color: rgba(255, 87, 34, 0.6); color: white; font-weight: 500"  # Darker orange - Unhealthy
     elif value <= 250.4:
-        return "background-color: #F44336; color: white; font-weight: 500"  # Darker red - Very Unhealthy
+        return "background-color: rgba(244, 67, 54, 0.8); color: white; font-weight: 500"  # Darker red - Very Unhealthy
     else:
-        return "background-color: #B71C1C; color: white; font-weight: 500"  # Very dark red - Hazardous
+        return "background-color: rgba(183, 28, 28, 0.9); color: white; font-weight: 500"  # Very dark red - Hazardous
 
 
 def get_rain_color(value):
     """
     Return color based on rain probability with optimized colors for both light and dark modes
-    Low: <50% - neutral gray, Medium: 50-79% - amber, High: >=80% - red
+    Low: <50% - transparent, Medium: 50-79% - blue tint, High: >=80% - solid blue
     """
     if pd.isna(value):
-        return "background-color: #F5F5F5; color: white; font-weight: 500"
+        return ""
 
     if value >= 80:
-        return "background-color: #E53935; color: white; font-weight: 500"  # Material Design red - High probability
+        return "background-color: rgba(21, 101, 192, 0.8); color: white; font-weight: 500"  # Deep Blue - High probability
     elif value >= 50:
-        return "background-color: #FB8C00; color: white; font-weight: 500"  # Material Design amber - Medium probability
+        return "background-color: rgba(33, 150, 243, 0.2); font-weight: 500"  # Light Blue tint - Medium probability
     else:
-        return "background-color: #757575; color: white; font-weight: 500"  # Material Design gray - Low probability
+        return ""  # Transparent - Low probability
 
 
 def get_ai_weather_recommendation(weather_df, city_name, language="en"):
